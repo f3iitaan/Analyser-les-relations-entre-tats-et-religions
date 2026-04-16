@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HGGSP – États et Religions | Fiche de révision</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      color: #222;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1a237e, #283593);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1rem; opacity: 0.85; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 1rem;
+      background: #e8eaf6;
+    }
+    nav button {
+      background: #3949ab;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    nav button:hover, nav button.active { background: #1a237e; }
+    .container { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+    h2 {
+      font-size: 1.5rem;
+      color: #1a237e;
+      border-left: 5px solid #3949ab;
+      padding-left: 12px;
+      margin: 1.5rem 0 1rem;
+    }
+    h3 { color: #283593; margin: 1rem 0 0.5rem; font-size: 1.1rem; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .definition {
+      background: #e3f2fd;
+      border-left: 4px solid #1565c0;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+    }
+    .definition strong { color: #0d47a1; }
+    .exemple {
+      background: #f3e5f5;
+      border-left: 4px solid #7b1fa2;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+    }
+    .exemple::before { content: "📌 Exemple : "; font-weight: bold; color: #6a1b9a; }
+    .piege {
+      background: #fff3e0;
+      border-left: 4px solid #e65100;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+    }
+    .piege::before { content: "⚠️ Piège : "; font-weight: bold; color: #bf360c; }
+    ul { padding-left: 1.5rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.3rem; }
+    .timeline {
+      border-left: 3px solid #3949ab;
+      padding-left: 1.2rem;
+      margin: 1rem 0;
+    }
+    .timeline-item { margin-bottom: 0.8rem; }
+    .timeline-item .date {
+      font-weight: bold;
+      color: #3949ab;
+      font-size: 0.95rem;
+    }
+    /* Quiz */
+    .quiz-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .quiz-card p { font-weight: bold; margin-bottom: 1rem; font-size: 1rem; }
+    .quiz-card label {
+      display: block;
+      padding: 0.5rem 0.8rem;
+      margin: 0.3rem 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 2px solid transparent;
+    }
+    .quiz-card label:hover { background: #e8eaf6; }
+    .quiz-card input[type=radio] { margin-right: 8px; }
+    .btn-check {
+      background: #3949ab;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .btn-check:hover { background: #1a237e; }
+    .feedback { margin-top: 0.8rem; padding: 0.6rem 1rem; border-radius: 8px; font-weight: bold; display: none; }
+    .feedback.correct { background: #e8f5e9; color: #2e7d32; }
+    .feedback.wrong { background: #ffebee; color: #c62828; }
+    .score-box {
+      background: #e8eaf6;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 1rem;
+      display: none;
+    }
+    /* Tableau comparatif */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    th {
+      background: #3949ab;
+      color: white;
+      padding: 0.7rem;
+      text-align: left;
+    }
+    td { border: 1px solid #c5cae9; padding: 0.6rem 0.8rem; }
+    tr:nth-child(even) { background: #e8eaf6; }
+    /* Flashcards */
+    .flashcard-container { perspective: 800px; margin: 1rem 0; }
+    .flashcard {
+      width: 100%;
+      min-height: 160px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+      cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      min-height: 160px;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .flashcard-front { background: #3949ab; color: white; font-weight: bold; }
+    .flashcard-back { background: white; color: #1a237e; transform: rotateY(180deg); }
+    .flashcard-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10rem;
+    }
+    .flashcard-nav button {
+      background: #3949ab;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .flashcard-counter { color: #555; font-size: 0.9rem; }
+    .tag {
+      display: inline-block;
+      background: #c5cae9;
+      color: #1a237e;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 0.8rem;
+      margin: 2px;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #777;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📚 HGGSP – États et Religions</h1>
+  <p>Fiche de révision complète · Thème : Sécularisation &amp; relations État/religion</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('intro')">Introduction</button>
+  <button onclick="showSection('turquie')">🇹🇷 Turquie</button>
+  <button onclick="showSection('usa')">🇺🇸 États-Unis</button>
+  <button onclick="showSection('inde')">🇮🇳 Inde</button>
+  <button onclick="showSection('medieval')">⚔️ Moyen Âge</button>
+  <button onclick="showSection('comparaison')">📊 Tableau comparatif</button>
+  <button onclick="showSection('flashcards')">🃏 Flashcards</button>
+  <button onclick="showSection('quiz')">🧠 Quiz</button>
+</nav>
+
+<div class="container">
+
+  <!-- INTRODUCTION -->
+  <div id="intro" class="section active">
+    <h2>Introduction : les différentes relations État–Religion</h2>
+    <div class="card">
+      <h3>Les 4 types de statut juridique (au XXIe siècle)</h3>
+      <table>
+        <tr><th>Type</th><th>Définition</th><th>Exemples</th></tr>
+        <tr><td><strong>Religion d'État</strong></td><td>Religion officiellement adoptée par l'État ; peut mener à une théocratie</td><td>Arabie saoudite, Iran (théocraties) ; Grèce, Danemark</td></tr>
+        <tr><td><strong>État laïque</strong></td><td>Séparation Église/État garantie par la Constitution</td><td>France, États-Unis, Turquie</td></tr>
+        <tr><td><strong>État neutre</strong></td><td>Coopération entre État et religions, sans favoriser l'une d'elles</td><td>Allemagne</td></tr>
+        <tr><td><strong>État athée</strong></td><td>Aucune religion reconnue, parfois violences contre les croyants</td><td>Chine, Corée du Nord, Vietnam</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Définitions clés</h3>
+      <div class="definition"><strong>Sécularisation :</strong> processus par lequel la religion est reléguée dans la sphère privée.</div>
+      <div class="definition"><strong>Laïcité :</strong> principe de séparation des comportements religieux (sphère privée) et civiques (sphère publique).</div>
+      <div class="definition"><strong>Théocratie :</strong> État dans lequel le pouvoir politique est subordonné à l'autorité religieuse.</div>
+    </div>
+    <div class="card">
+      <h3>Les 3 libertés fondamentales</h3>
+      <ul>
+        <li><strong>Liberté de pensée :</strong> droit de se représenter soi-même les religions.</li>
+        <li><strong>Liberté de conscience :</strong> droit de choisir sa religion ou de ne pas en avoir.</li>
+        <li><strong>Liberté de religion :</strong> droit de pouvoir pratiquer sa religion.</li>
+      </ul>
+      <div class="exemple">Article 18 de la DUDH (1948) : « Toute personne a droit à la liberté de pensée, de conscience et de religion. »</div>
+    </div>
+  </div>
+
+  <!-- TURQUIE -->
+  <div id="turquie" class="section">
+    <h2>🇹🇷 La Turquie : une laïcité de contrôle</h2>
+
+    <div class="card">
+      <h3>Chronologie clé</h3>
+      <div class="timeline">
+        <div class="timeline-item"><span class="date">1920</span> – Grande assemblée nationale de Turquie, présidée par Mustapha Kemal</div>
+        <div class="timeline-item"><span class="date">1923</span> – Traité de Lausanne : fondation de la République de Turquie</div>
+        <div class="timeline-item"><span class="date">1924</span> – Abolition du califat ; suppression des tribunaux religieux ; création du <em>Diyanet</em></div>
+        <div class="timeline-item"><span class="date">1925</span> – Dissolution des confréries religieuses ; interdiction du foulard et du fez dans l'espace public</div>
+        <div class="timeline-item"><span class="date">1928</span> – L'islam n'est plus religion d'État</div>
+        <div class="timeline-item"><span class="date">1937</span> – Principe de laïcité inscrit dans la Constitution (irrévocable)</div>
+        <div class="timeline-item"><span class="date">1938</span> – Toute référence à l'islam supprimée de la Constitution</div>
+        <div class="timeline-item"><span class="date">2003</span> – Arrivée au pouvoir d'Erdogan (AKP) → montée de l'islamisme politique</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>A. La mise en place de la laïcité par Mustapha Kemal</h3>
+      <p>La laïcité est imposée par l'État dans un but d'occidentalisation et d'affirmation d'une identité turque distincte du passé ottoman.</p>
+      <ul>
+        <li>Remplacement du droit islamique (charia) par le droit républicain</li>
+        <li>Alphabet latin à la place de l'alphabet arabe</li>
+        <li>Calendrier grégorien, école obligatoire et mixte</li>
+        <li>Droit de vote aux femmes (élections locales 1930, nationales 1934)</li>
+        <li>Dimanche = jour de repos officiel (remplace le vendredi)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>B. Les caractéristiques de la laïcité turque</h3>
+      <div class="definition"><strong>Laïcité de contrôle :</strong> l'État soumet l'islam à son autorité (via le Diyanet) plutôt que de simplement le séparer.</div>
+      <ul>
+        <li>Le <strong>Diyanet</strong> (Présidence des affaires religieuses) contrôle les mosquées et nomme les imams (fonctionnaires de l'État)</li>
+        <li>Budget du Diyanet en 2016 : <strong>1,75 milliard €</strong> (2× le ministère de la Santé !)</li>
+        <li>L'islam sunnite est financé par l'État ; les autres religions ne le sont pas</li>
+        <li>Minorités (alévis, catholiques, protestants) victimes de discriminations</li>
+      </ul>
+      <div class="piege">La laïcité turque n'a pas pour but de faire coexister toutes les religions, mais de soumettre l'islam sunnite à l'État.</div>
+    </div>
+
+    <div class="card">
+      <h3>C. La montée de l'islamisme</h3>
+      <div class="definition"><strong>Islamisme :</strong> idéologie affirmant la primauté de l'islam et revendiquant l'application de la charia.</div>
+      <ul>
+        <li>Révolte armée de Cheikh Saïd (1925)</li>
+        <li>Montée des partis conservateurs depuis les années 1950</li>
+        <li>Sous Erdogan (AKP, 2003–) : autorisation du foulard dans les écoles/fonction publique, budget du Diyanet ×2, théories de l'évolution retirées du secondaire</li>
+      </ul>
+      <div class="exemple">En 1960, l'armée organise un coup d'État contre le parti démocrate accusé de violer la Constitution. Le PM Menderes est pendu en 1961.</div>
+    </div>
+  </div>
+
+  <!-- ÉTATS-UNIS -->
+  <div id="usa" class="section">
+    <h2>🇺🇸 Les États-Unis : un État laïque, une société très religieuse</h2>
+
+    <div class="card">
+      <h3>A. Un État laïque</h3>
+      <ul>
+        <li>Depuis <strong>1787</strong> : séparation complète Église/État garantie par le <strong>1er amendement</strong></li>
+        <li>La Cour suprême = gardienne de la laïcité (invalide les lois prônant la religion)</li>
+        <li>Pluralité religieuse : protestants (40%), catholiques (20%), mormons, juifs, musulmans, athées…</li>
+      </ul>
+      <div class="timeline">
+        <div class="timeline-item"><span class="date">1954</span> – Interdiction de l'instruction religieuse dans les écoles publiques</div>
+        <div class="timeline-item"><span class="date">1967</span> – Interdiction du créationnisme dans les écoles</div>
+        <div class="timeline-item"><span class="date">1973</span> – Légalisation de l'avortement (<em>Roe v. Wade</em>)</div>
+        <div class="timeline-item"><span class="date">2005</span> – Interdiction d'afficher les dix commandements dans les tribunaux</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>B. Une société profondément religieuse</h3>
+      <div class="definition"><strong>Religion civile :</strong> ensemble des valeurs, symboles et rites partagés par l'ensemble des citoyens d'une nation.</div>
+      <ul>
+        <li>« <em>In God We Trust</em> » sur la monnaie depuis 1856, devise nationale depuis 1956</li>
+        <li>« <em>God Bless America</em> » dans les discours présidentiels</li>
+        <li>56% des Américains considèrent la religion comme importante dans leur vie</li>
+        <li>800 méga-églises (jusqu'à 25 000 personnes/semaine)</li>
+        <li>Les Églises influencent les médias, l'éducation, la vie politique</li>
+      </ul>
+      <div class="exemple">Les évangélistes ont activement soutenu les victoires républicaines de G.W. Bush (2000) et Donald Trump (2016).</div>
+    </div>
+
+    <div class="card">
+      <h3>C. Une politique étrangère à esprit missionnaire</h3>
+      <ul>
+        <li>Les États-Unis se posent en défenseurs du « bien » contre le « mal »</li>
+        <li>Pendant la Guerre froide : foi américaine vs communisme athée soviétique</li>
+        <li>Années 2000 : notion d'« axe du Mal » (Afghanistan, Irak, Iran, Corée du Nord…)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- INDE -->
+  <div id="inde" class="section">
+    <h2>🇮🇳 L'Inde : sécularisme et tensions religieuses</h2>
+
+    <div class="card">
+      <h3>A. Le sécularisme indien</h3>
+      <div class="definition"><strong>Sécularisme :</strong> modèle laïque indien de régulation de <em>toutes</em> les religions dans l'espace public (≠ laïcité française qui exclut la religion de l'espace public).</div>
+      <ul>
+        <li>Adopté en 1950, inscrit dans la Constitution de 1976</li>
+        <li>L'État ne reconnaît aucune religion d'État, mais peut soutenir les religions</li>
+        <li>Les lois sur le mariage, la famille et la succession relèvent des religions</li>
+        <li>Assuré par les tribunaux, la Cour suprême et la société civile</li>
+      </ul>
+      <div class="piege">Sécularisme ≠ laïcité française. En Inde, toutes les religions sont visibles dans l'espace public ; en France, elles en sont exclues.</div>
+    </div>
+
+    <div class="card">
+      <h3>B. Les nationalismes religieux</h3>
+      <div class="definition"><strong>Hindouïté :</strong> idéologie promouvant l'hindouisme comme culture nationale, au détriment des minorités.</div>
+      <ul>
+        <li>Nationalisme hindou : Narendra Modi (BJP, au pouvoir depuis 2014) cherche à construire une nation pour les hindous</li>
+        <li>Nationalisme sikh : veulent créer un État sikh indépendant, le <em>Khalistan</em></li>
+        <li>Nationalisme musulman : revendications au Jammu-et-Cachemire (majorité musulmane)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>C. La discrimination des minorités</h3>
+      <ul>
+        <li>72,5% hindous, 14,4% musulmans, 4,7% chrétiens, 1,8% sikhs (2019)</li>
+        <li>Violences anti-sikhs (1984, 3000 morts à Delhi), destruction de la mosquée de Babur (1992)</li>
+        <li>736 attaques anti-chrétiennes en 2017 (contre 348 en 2016)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>D. Inde vs Pakistan – Le Cachemire</h3>
+      <ul>
+        <li><strong>Partition des Indes (1947)</strong> : Inde laïque à majorité hindoue vs Pakistan musulman ; 300 000–500 000 morts</li>
+        <li>Le Cachemire est revendiqué par les deux pays pour des raisons religieuses ET géopolitiques (ressources en eau, position stratégique entre Inde, Chine et Asie centrale)</li>
+        <li>4 guerres indo-pakistanaises : 1947–49, 1965, 1971, 1999</li>
+        <li>En 2019, l'Inde supprime l'autonomie du Jammu-et-Cachemire (blocus, couvre-feu, 900 000 soldats)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MOYEN ÂGE -->
+  <div id="medieval" class="section">
+    <h2>⚔️ Moyen Âge : liens traditionnels entre pouvoir et religion</h2>
+
+    <div class="card">
+      <h3>A. Le couronnement de Charlemagne (800)</h3>
+      <div class="definition"><strong>Pouvoir temporel :</strong> pouvoir qui s'exerce sur les corps et les biens.<br><strong>Pouvoir spirituel :</strong> pouvoir qui s'exerce sur les âmes.</div>
+      <ul>
+        <li>En 800, le pape Léon III sacre Charlemagne empereur à Rome</li>
+        <li>Charlemagne = pouvoir politique + légitimité religieuse ; peut nommer des évêques, convoquer des conciles</li>
+        <li>Le pape = peut sacrer les empereurs, son pouvoir se réaffirme</li>
+        <li>Tension : qui doit dominer ? Le pape pose la couronne en premier (supériorité du spirituel) mais se prosterne ensuite (suprématie de l'emperuer sur l'Église)</li>
+      </ul>
+      <div class="exemple">Lors du concile de Francfort (794), Charlemagne fait condamner l'adoptianisme sans consulter le pape.</div>
+    </div>
+
+    <div class="card">
+      <h3>B. L'Empire byzantin (IXe–Xe siècles)</h3>
+      <ul>
+        <li>L'empereur (<em>basileus</em>) cumule pouvoirs politique ET religieux – il nomme le patriarche</li>
+        <li>Mais le patriarche peut s'opposer à lui (ex. querelle de la tétragamie, 906–920)</li>
+        <li>L'Église orthodoxe ne reconnaît pas le pape</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>C. Le califat abbasside (IXe–Xe siècles)</h3>
+      <ul>
+        <li>Le calife concentre les pouvoirs temporel et spirituel au nom de Dieu</li>
+        <li>Il porte les insignes du prophète Mohammed (manteau, Coran)</li>
+        <li>Il délègue une part du pouvoir politique à un vizir (changé fréquemment)</li>
+        <li>Limites : doit respecter la charia, les oulémas ; les chiites ne lui reconnaissent aucune légitimité</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TABLEAU COMPARATIF -->
+  <div id="comparaison" class="section">
+    <h2>📊 Tableau comparatif – Synthèse</h2>
+    <div class="card">
+      <table>
+        <tr>
+          <th>Pays / Entité</th>
+          <th>Modèle</th>
+          <th>Religion dominante</th>
+          <th>Caractéristique principale</th>
+          <th>Tension / Limite</th>
+        </tr>
+        <tr>
+          <td>🇫🇷 France</td>
+          <td>Laïcité stricte</td>
+          <td>Christianisme (histoire)</td>
+          <td>Séparation nette Église/État (loi 1905)</td>
+          <td>Débat sur le voile, financement des cultes</td>
+        </tr>
+        <tr>
+          <td>🇹🇷 Turquie</td>
+          <td>Laïcité de contrôle</td>
+          <td>Islam sunnite</td>
+          <td>État contrôle et finance l'islam via le Diyanet</td>
+          <td>Islamisation sous Erdogan depuis 2003</td>
+        </tr>
+        <tr>
+          <td>🇺🇸 États-Unis</td>
+          <td>Laïcité + religion civile</td>
+          <td>Protestantisme</td>
+          <td>État laïque mais société très religieuse</td>
+          <td>Influence des Églises sur la politique</td>
+        </tr>
+        <tr>
+          <td>🇮🇳 Inde</td>
+          <td>Sécularisme</td>
+          <td>Hindouisme (72,5%)</td>
+          <td>Toutes religions dans l'espace public</td>
+          <td>Montée du nationalisme hindou (BJP/Modi)</td>
+        </tr>
+        <tr>
+          <td>🕌 Califat abbasside</td>
+          <td>Fusion pouvoir/religion</td>
+          <td>Islam sunnite</td>
+          <td>Calife = chef politique ET religieux</td>
+          <td>Contestation des chiites, vizir partage le pouvoir</td>
+        </tr>
+        <tr>
+          <td>⛪ Empire byzantin</td>
+          <td>Césaropapisme</td>
+          <td>Christianisme orthodoxe</td>
+          <td>Basileus = chef politique ET chef religieux</td>
+          <td>Tensions avec le patriarche</td>
+        </tr>
+        <tr>
+          <td>🏰 Empire carolingien</td>
+          <td>Séparation relative</td>
+          <td>Christianisme catholique</td>
+          <td>Pape sacre l'empereur, pouvoirs séparés mais liés</td>
+          <td>Qui domine ? Tensions pape / empereur</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div id="flashcards" class="section">
+    <h2>🃏 Flashcards – Définitions & dates clés</h2>
+    <p style="color:#555; margin-bottom:1rem;">Clique sur la carte pour voir la réponse. Utilise les flèches pour naviguer.</p>
+
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-front" id="fc-front">Qu'est-ce que la sécularisation ?</div>
+        <div class="flashcard-back" id="fc-back">Processus par lequel la religion est reléguée dans la sphère privée.</div>
+      </div>
+    </div>
+    <div class="flashcard-nav">
+      <button onclick="prevCard()">← Précédent</button>
+      <span class="flashcard-counter" id="fc-counter">1 / 20</span>
+      <button onclick="nextCard()">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="section">
+    <h2>🧠 Quiz – Teste tes connaissances</h2>
+    <div id="quiz-container"></div>
+    <button class="btn-check" onclick="submitQuiz()" style="margin-top:1rem; padding: 0.8rem 2rem; font-size:1rem;">Valider le quiz</button>
+    <div class="score-box" id="score-box"></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Fiche créée pour réviser le thème <strong>États et religions</strong> en HGGSP · Bonne chance au bac ! 🎓</p>
+</footer>
+
+<script>
+  // Navigation
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Flashcards
+  const cards = [
+    { q: "Qu'est-ce que la sécularisation ?", a: "Processus par lequel la religion est reléguée dans la sphère privée." },
+    { q: "Définition de la laïcité", a: "Principe de séparation des comportements religieux (espace privé) et civiques (espace public)." },
+    { q: "Qu'est-ce qu'une théocratie ?", a: "État dans lequel le pouvoir politique est subordonné à l'autorité religieuse." },
+    { q: "Qu'est-ce que l'islamisme ?", a: "Idéologie affirmant la primauté de l'islam, le rejet de l'Occident, et revendiquant l'application de la charia." },
+    { q: "Qu'est-ce que le Diyanet ?", a: "Institution publique turque chargée des affaires religieuses : contrôle les mosquées, nomme et rémunère les imams." },
+    { q: "Quand Mustapha Kemal abolit-il le califat ?", a: "En 1924." },
+    { q: "Quel est le budget du Diyanet en 2016 ?", a: "1,75 milliard d'euros (2× le ministère de la Santé, 3× les Affaires étrangères)." },
+    { q: "Qu'est-ce que la religion civile (États-Unis) ?", a: "Ensemble des valeurs, symboles et rites partagés par l'ensemble des citoyens d'une nation." },
+    { q: "Que dit le 1er amendement américain ?", a: "«Le Congrès ne fera aucune loi qui touche à l'établissement ou interdise le libre exercice d'une religion.»" },
+    { q: "Qu'est-ce que le sécularisme indien ?", a: "Modèle laïque indien de régulation de toutes les religions dans l'espace public (≠ exclusion de la religion comme en France)." },
+    { q: "Qu'est-ce que l'hindouïté ?", a: "Idéologie politique promouvant l'hindouisme comme culture nationale, au détriment des minorités." },
+    { q: "Quand a lieu la partition des Indes et quelles en sont les conséquences ?", a: "1947 : naissance de l'Inde (majorité hindoue) et du Pakistan (majorité musulmane). 300 000–500 000 morts." },
+    { q: "Qu'est-ce que le Cachemire et pourquoi est-il disputé ?", a: "Région revendiquée par l'Inde et le Pakistan pour des raisons religieuses ET géopolitiques (eau, position stratégique). 4 guerres depuis 1947." },
+    { q: "Quand Charlemagne est-il sacré et par qui ?", a: "En 800, par le pape Léon III à Rome." },
+    { q: "Distinction pouvoir temporel / spirituel", a: "Temporel : pouvoir sur les corps et les biens. Spirituel : pouvoir sur les âmes." },
+    { q: "Quel est le rôle du calife abbasside ?", a: "Chef politique ET religieux des musulmans ; lieutenant de Dieu sur terre ; concentre pouvoirs temporel et spirituel." },
+    { q: "Qu'est-ce que l'Empire byzantin ?", a: "Nom donné à l'Empire romain d'Orient, après la chute de Rome en 476. L'Église orthodoxe y est officielle." },
+    { q: "Quand la laïcité française est-elle fondée ?", a: "Loi de 1905 de séparation des Églises et de l'État ; confirmée par la Constitution de 1958." },
+    { q: "Quelle est la part des hindous en Inde en 2019 ?", a: "72,5% de la population." },
+    { q: "Qu'est-ce que le créationnisme ?", a: "Courant religieux selon lequel Dieu est à l'origine de tout ; s'oppose aux théories de l'évolution." }
+  ];
+
+  let currentCard = 0;
+  function updateCard() {
+    const fc = document.getElementById('flashcard');
+    fc.classList.remove('flipped');
+    setTimeout(() => {
+      document.getElementById('fc-front').textContent = cards[currentCard].q;
+      document.getElementById('fc-back').textContent = cards[currentCard].a;
+      document.getElementById('fc-counter').textContent = (currentCard + 1) + ' / ' + cards.length;
+    }, 250);
+  }
+  function nextCard() { currentCard = (currentCard + 1) % cards.length; updateCard(); }
+  function prevCard() { currentCard = (currentCard - 1 + cards.length) % cards.length; updateCard(); }
+
+  // Quiz
+  const quizData = [
+    {
+      q: "Qui abolit le califat en Turquie en 1924 ?",
+      opts: ["Erdogan", "Mustapha Kemal", "Adnan Menderes", "Le pape"],
+      ans: 1
+    },
+    {
+      q: "Quelle institution turque contrôle les mosquées et rémunère les imams ?",
+      opts: ["L'armée", "Le Parlement", "Le Diyanet", "La Cour constitutionnelle"],
+      ans: 2
+    },
+    {
+      q: "Depuis quelle année les États-Unis sont-ils officiellement un État laïque ?",
+      opts: ["1776", "1787", "1865", "1945"],
+      ans: 1
+    },
+    {
+      q: "Que signifie « In God We Trust » ?",
+      opts: ["Dieu protège l'Amérique", "Nous avons foi en Dieu", "En Dieu nous espérons", "Dieu est notre guide"],
+      ans: 1
+    },
+    {
+      q: "Qu'est-ce que le sécularisme indien ?",
+      opts: [
+        "La séparation stricte religion/État comme en France",
+        "Un modèle de régulation de toutes les religions dans l'espace public",
+        "Une théocratie hindoue",
+        "L'interdiction de la religion dans les écoles"
+      ],
+      ans: 1
+    },
+    {
+      q: "Quelle guerre a suivi la partition des Indes en 1947 ?",
+      opts: ["Guerre du Vietnam", "Guerre indo-pakistanaise pour le Cachemire", "Guerre de Corée", "Guerre du Golfe"],
+      ans: 1
+    },
+    {
+      q: "En quelle année Charlemagne est-il sacré empereur ?",
+      opts: ["768", "794", "800", "814"],
+      ans: 2
+    },
+    {
+      q: "Dans le califat abbasside, comment s'appelle le ministre qui partage le pouvoir politique avec le calife ?",
+      opts: ["Imam", "Ouléma", "Vizir", "Patriarche"],
+      ans: 2
+    },
+    {
+      q: "Qu'est-ce qu'une théocratie ?",
+      opts: [
+        "Un État sans religion",
+        "Un État où le pouvoir politique est subordonné à l'autorité religieuse",
+        "Un État qui finance toutes les religions",
+        "Un État qui interdit la religion"
+      ],
+      ans: 1
+    },
+    {
+      q: "Quel parti politique représente le nationalisme hindou en Inde ?",
+      opts: ["Parti du Congrès", "BJP (Bharatiya Janata Party)", "Ligue musulmane", "Parti communiste indien"],
+      ans: 1
+    }
+  ];
+
+  function buildQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+    quizData.forEach((item, i) => {
+      let optsHTML = item.opts.map((o, j) => `
+        <label>
+          <input type="radio" name="q${i}" value="${j}" /> ${o}
+        </label>
+      `).join('');
+      container.innerHTML += `
+        <div class="quiz-card" id="qcard${i}">
+          <p>${i+1}. ${item.q}</p>
+          ${optsHTML}
+          <div class="feedback" id="fb${i}"></div>
+        </div>
+      `;
+    });
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    quizData.forEach((item, i) => {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      const fb = document.getElementById(`fb${i}`);
+      fb.style.display = 'block';
+      if (selected && parseInt(selected.value) === item.ans) {
+        score++;
+        fb.className = 'feedback correct';
+        fb.textContent = '✅ Correct !';
+      } else {
+        fb.className = 'feedback wrong';
+        fb.textContent = `❌ Mauvaise réponse. La bonne réponse est : "${item.opts[item.ans]}"`;
+      }
+    });
+    const scoreBox = document.getElementById('score-box');
+    scoreBox.style.display = 'block';
+    const pct = Math.round(score / quizData.length * 20);
+    scoreBox.innerHTML = `🎯 Score : ${score}/${quizData.length} — Équivalent bac : <strong>${pct}/20</strong>`;
+    scoreBox.style.background = score >= 7 ? '#e8f5e9' : '#ffebee';
+    scoreBox.style.color = score >= 7 ? '#2e7d32' : '#c62828';
+  }
+
+  buildQuiz();
+</script>
+</body>
+</html>
